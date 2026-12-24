@@ -17,6 +17,77 @@
   .term { min-height: 0; padding-top: 2px; padding-bottom: 2px; }
   nav[aria-label="Study guide sections"] { bottom: calc(0.75rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
 </style>
+<style>
+/* Round 10 quality layer (CSS-only, Generation C bundle): the shared quality
+   standard — layered surfaces, quiet backdrop, disciplined motion — in this
+   guide's own deep-navy / mint identity. No content, logic, or state touched.
+   Nothing here animates on view restore: no entrance animations are added;
+   existing keyframes keep their triggers, only their timing is disciplined. */
+
+/* Depth 0 — backdrop quieted behind the reading surfaces */
+body {
+  background:
+    radial-gradient(900px 480px at 85% -120px, rgba(46,230,168,.07), transparent 60%),
+    radial-gradient(700px 420px at -10% 30%, rgba(94,168,255,.05), transparent 60%),
+    var(--bg);
+}
+
+/* Depth 1 — recessed wells: the deep stage containers the diagrams sit in */
+.bg-\[\#0a101d\], .bg-\[\#0d1220\] {
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.45), inset 0 1px 0 rgba(0,0,0,.35), inset 0 -1px 0 rgba(238,243,251,.03);
+}
+
+/* Depth 2 — reading panels: gentle top-lit gradient + soft elevation + sheen */
+.bg-\[var\(--surface\)\] {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--surface2) 55%, var(--surface)), var(--surface));
+  box-shadow: 0 8px 22px rgba(2,6,16,.28), inset 0 1px 0 rgba(238,243,251,.035);
+}
+.bg-\[var\(--surface2\)\] {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--surface2) 88%, var(--text) 4%), var(--surface2));
+  box-shadow: 0 10px 26px rgba(2,6,16,.32), inset 0 1px 0 rgba(238,243,251,.04);
+}
+/* the bottom nav keeps its deep floating elevation above the panel shadow */
+nav[aria-label="Study guide sections"] > div {
+  box-shadow: 0 18px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(238,243,251,.05);
+}
+
+/* Depth 3 — raised actions: accent surfaces get a light sheen and lift */
+.bg-\[var\(--accent\)\] {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.15), rgba(0,0,0,.05));
+  box-shadow: 0 3px 10px rgba(2,6,16,.35), inset 0 1px 0 rgba(255,255,255,.18);
+}
+nav[aria-label="Study guide sections"] button.bg-\[var\(--accent\)\] {
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 1px 0 rgba(255,255,255,.20);
+}
+
+/* Artwork framing: real trade photography sits in an elevated, softly lit frame */
+figure {
+  box-shadow: 0 14px 34px rgba(2,6,16,.42), inset 0 1px 0 rgba(238,243,251,.05);
+}
+figure img {
+  filter: saturate(1.04) contrast(1.02);
+}
+
+/* Typography polish: tighter display headings, visible keyboard focus */
+h1, h2 { letter-spacing: -0.015em; }
+h3 { letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Motion discipline (Round 10 timings) — transitions only, on user action */
+.rise { animation-duration: .24s; }
+.flip-inner { transition-duration: .28s; transition-timing-function: cubic-bezier(.4,0,.2,1); }
+[role="progressbar"] > div { transition-duration: .28s; transition-timing-function: cubic-bezier(.2,.8,.2,1); }
+@media (hover: hover) {
+  button.rounded-3xl, a.rounded-2xl {
+    transition: transform .12s ease-out, border-color .15s ease, background-color .15s ease, box-shadow .2s ease;
+  }
+  button.rounded-3xl:hover, a.rounded-2xl:hover { transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner, [role="progressbar"] > div { transition: none; }
+  button.rounded-3xl:hover, a.rounded-2xl:hover { transform: none; }
+}
+</style>
 </head>
 <body><header data-site-logo style="background:#0a101d;color:#eef3fb;border-bottom:1px solid #2ee6a833;font-family:system-ui,-apple-system,Segoe UI,sans-serif;position:relative;z-index:20"><div style="max-width:900px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px"><img src="logo.svg" alt="Local Business Follow-Up Study Guide logo" width="48" height="48" style="width:48px;height:48px;border-radius:11px;display:block;flex:0 0 auto;box-shadow:0 6px 18px #0008"><div style="min-width:0"><div style="font-weight:800;font-size:16px;line-height:1.15;letter-spacing:-.01em">Local Business Follow-Up Study Guide</div><div style="color:#2ee6a8;font-size:10px;font-weight:700;letter-spacing:.18em;margin-top:3px">PATHWAY H</div></div></div></header>
 <div id="root"></div>
